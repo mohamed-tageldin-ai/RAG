@@ -18,7 +18,7 @@ conda create -n rag python=3.12
 3) Activate the environment:
 
 ```bash
-$ conda activate rag
+conda activate rag
 ```
 
 #### (Optional) Setup your command line for better readability
@@ -31,13 +31,23 @@ export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 #### Install the required packages
 
 ```bash
-$ pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 #### Setup the environment variables
 
 ```bash
-$ cp .env.examle .env
+cp .env.examle .env
 ```
 
 set your environment variables in the `.env` file. like `GEMINI_API_KEY` value.
+
+## Run the FastAPI server
+
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 5000
+```
+
+## POSTMAN Collection
+
+Download the POSTMAN collection from [/assets/rag.postman_collection.json](/rag.postman_collection.json)
