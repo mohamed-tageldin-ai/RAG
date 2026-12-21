@@ -17,12 +17,27 @@ conda create -n rag python=3.12
 
 3) Activate the environment:
 
-```
-conda activate rag
+```bash
+$ conda activate rag
 ```
 
-### (Optional) Setup your command line for better readability
+#### (Optional) Setup your command line for better readability
 
-```
+```bash
 export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```
+## Installation
+
+#### Install the required packages
+
+```bash
+$ pip install -r requirements.txt
+```
+
+#### Setup the environment variables
+
+```bash
+$ cp .env.examle .env
+```
+
+set your environment variables in the `.env` file. like `GEMINI_API_KEY` value.
