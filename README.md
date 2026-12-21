@@ -4,7 +4,7 @@ This project is a RAG for real estate.
 
 ## Requirments
 
-- python 3.14 or later
+- python 3.15 or later
 
 #### Install Python using "MiniConda"
 
@@ -26,6 +26,7 @@ conda activate rag
 ```bash
 export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```
+
 ## Installation
 
 #### Install the required packages
