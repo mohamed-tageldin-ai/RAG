@@ -7,3 +7,5 @@ class ResponseSignals(Enum):
     FILE_SIZE_TOO_BIG = "file_size_too_big"
     FILE_UPLOADED_SUCCESSFULLY = "file_uploaded"
     FILE_UPLOAD_FAILED = "file_upload_failed"
+    PROCESS_SUCCESS = "Process_success"
+    PROCESS_FAILED = "Process_failed"
