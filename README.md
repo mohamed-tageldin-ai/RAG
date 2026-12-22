@@ -12,7 +12,7 @@ This project is a RAG for real estate.
 2) Create a new environment using following command:
 
 ```
-conda create -n rag python=3.12
+conda create -n rag python=3.15
 ```
 
 3) Activate the environment:
