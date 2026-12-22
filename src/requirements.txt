@@ -5,5 +5,5 @@ python-dotenv==1.2.4
 pydantic-settings==2.16.4
 aiofiles==25.1.0
 langchain==1.7.1
-pymupdf==2.3
-
+pymupdf==1.28.2
+langchain-community==0.4.2
