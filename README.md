@@ -43,6 +43,20 @@ cp .env.examle .env
 
 set your environment variables in the `.env` file. like `GEMINI_API_KEY` value.
 
+## Run Docker Compose Services
+
+```bash
+cd docker
+cp .env.example .env
+```
+
+- update `.env` with your credentials
+
+```bash
+cd docker
+sudo docker compose up -d
+```
+
 ## Run the FastAPI server
 
 ```bash
