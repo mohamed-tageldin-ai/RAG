@@ -1,4 +1,4 @@
-# RAG
+# RAG (In progress...)
 
 This project is a RAG for real estate.
 
