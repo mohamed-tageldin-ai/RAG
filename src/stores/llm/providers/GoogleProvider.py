@@ -24,7 +24,6 @@ class GoogleProvider(LLMInterface):
 
         self.client = genai.Client(
             api_key = self.api_key,
-            base_url = self.base_url
         )
 
         self.logger = logging.getLogger(__name__)
@@ -43,11 +42,11 @@ class GoogleProvider(LLMInterface):
                         temperature: float = None):
         
         if not self.client:
-            self.logger.error("OpenAI client was not set")
+            self.logger.error("Google client was not set")
             return None
         
         if not self.generation_model_id:
-            self.logger.error("Generation model for OpenAI was not set")
+            self.logger.error("Generation model for Google was not set")
             return None
 
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
@@ -59,13 +58,14 @@ class GoogleProvider(LLMInterface):
 
         response = self.client.interactions.create(
             model = self.generation_model_id,
-            messages = chat_history,
+            input= prompt,
+            previous_interaction_id= chat_history,
             max_tokens = max_output_tokens,
             temperature = temperature 
         )
 
         if not response or not response.choices or len(response.choices) ==0 or not response.choices[0].message:
-            self.logger.error("Error while generation text with OpenAI")
+            self.logger.error("Error while generation text with Google")
             return None
 
         return response.output_text
@@ -75,20 +75,20 @@ class GoogleProvider(LLMInterface):
     def embed_text(self, text: str, document_type: str=None):
 
         if not self.client:
-            self.logger.error("OpenAI client was not set")
+            self.logger.error("Google client was not set")
             return None
 
         if not self.embedding_model_id:
-            self.logger.error("Embedding model from OpenAI was not set")
+            self.logger.error("Embedding model from Google was not set")
             return None
 
         response = self.client.embeddings.create(
             model = self.embedding_model_id,
-            input = text,
+            input = self.process_text(text),
         )
 
         if not response or not response.data or len(response.data) == 0 or not response.data[0].embedding:
-            self.logger.error("Error while embedding text with OpenAI")
+            self.logger.error("Error while embedding text with Google")
             return None
 
         return response.data[0].embedding

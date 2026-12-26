@@ -7,7 +7,7 @@ class LLMProviderFactory:
 
     def create(self, provider: str):
         if provider == LLMEnums.GEMINI.value:
-            return OpenAiProvider(
+            return GoogleProvider(
                 api_key = self.config.GEMINI_API_KEY,
                 base_url = self.config.GEMINI_API_URL,
                 default_input_max_characters = self.config.INPUT_DEFAULT_MAX_CHARACTERS,
