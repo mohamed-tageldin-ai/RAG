@@ -73,13 +73,16 @@ class CoHereProvider(LLMInterface):
             self.logger.error("Embedding model for CoHere was not set")
             return None
 
-        input_type = CoHereEnums.DOCUMENT
-        if document_type == DocumentTypeEnum.QUERY:
-            input_type = CoHereEnums.QUERY
+        input_type = CoHereEnums.DOCUMENT.value
+        if document_type == DocumentTypeEnum.QUERY.value:
+            input_type = CoHereEnums.QUERY.value
+
+        is_list = isinstance(text, list)
+        texts = text if is_list else [text]
 
         response = self.client.embed(
             model = self.embedding_model_id,
-            texts = [self.process_text(text)],
+            texts = [self.process_text(t) for t in texts],
             input_type = input_type,
             embedding_types=["float"]
         )
@@ -88,8 +91,7 @@ class CoHereProvider(LLMInterface):
             self.logger.error("Error while embedding text with CoHere")
             return None
 
-        return response.embeddings.float[0]
-        
+        return response.embeddings.float if is_list else response.embeddings.float[0]        
 
     def construct_prompt(self, prompt: str, role: str):
         return{

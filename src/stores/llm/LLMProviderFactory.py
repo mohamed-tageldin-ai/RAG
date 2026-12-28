@@ -1,5 +1,5 @@
 from .LLMEnums import LLMEnums
-from stores.llm.providers import CoHereProvider, OpenAiProvider, GoogleProvider
+from .providers import CoHereProvider, OpenAiProvider, GoogleProvider
 
 class LLMProviderFactory:
     def __init__(self, config: dict):

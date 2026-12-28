@@ -46,6 +46,6 @@ class VectroDBInterface(ABC):
         pass
 
     @abstractmethod
-    def seatch_by_vector(self, collection_name: str, vector: list, limit: int):
+    def search_by_vector(self, collection_name: str, vector: list, limit: int):
         pass
     
