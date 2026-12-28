@@ -1,18 +1,24 @@
 from .LLMEnums import LLMEnums
 from .providers import CoHereProvider, OpenAiProvider, GoogleProvider
+from models.enums.ResponseEnums import ResponseSignals
+import logging
+from fastapi import FastAPI, APIRouter, status, Request
+from fastapi.responses import JSONResponse
+
 
 class LLMProviderFactory:
     def __init__(self, config: dict):
         self.config = config
+        self.logger = logging.getLogger(__name__)
 
     def create(self, provider: str):
         if provider == LLMEnums.GEMINI.value:
             return GoogleProvider(
                 api_key = self.config.GEMINI_API_KEY,
-                base_url = self.config.GEMINI_API_URL,
                 default_input_max_characters = self.config.INPUT_DEFAULT_MAX_CHARACTERS,
                 default_generation_max_output_tokens = self.config.GENERATION_DEFAULT_MAX_TOKENS,
-                default_generation_temperature = self.config.GENERATION_DEFAULT_TEMPERATURE
+                default_generation_temperature = self.config.GENERATION_DEFAULT_TEMPERATURE,
+                thinking_level= self.config.THINKING_LEVEL
             )
 
 
@@ -26,7 +32,12 @@ class LLMProviderFactory:
             )
 
         if provider == LLMEnums.OPENAI.value:
-            pass
+            return JSONResponse(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                content={
+                    "signal": ResponseSignals.GENERATION_MODEL_NOT_SUPPORTED.value
+                }
+        )
         
         return None
     
