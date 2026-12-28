@@ -5,17 +5,18 @@ from ..LLMEnums import GoogleEnums
 
 class GoogleProvider(LLMInterface):
 
-    def __init__(self, api_key: str, base_url: str=None,
+    def __init__(self, api_key: str,
                        default_input_max_characters: int=1000,
                        default_generation_max_output_tokens: int=1000,
-                       default_generation_temperature: float=0.1):
+                       default_generation_temperature: float=0.1,
+                       thinking_level: str="medium"):
         
         self.api_key = api_key
-        self.base_url = base_url
 
         self.default_input_max_characters = default_input_max_characters
         self.default_generation_max_output_tokens = default_generation_max_output_tokens
         self.default_generation_temperature = default_generation_temperature
+        self.thinking_level = thinking_level
 
         self.generation_model_id = None
 
@@ -26,6 +27,7 @@ class GoogleProvider(LLMInterface):
             api_key = self.api_key,
         )
 
+        self.enums = GoogleEnums
         self.logger = logging.getLogger(__name__)
 
     def set_generation_model(self, model_id: str):
@@ -38,34 +40,29 @@ class GoogleProvider(LLMInterface):
     def process_text(self, text: str):
         return text[:self.default_input_max_characters].strip()
 
-    def generate_text(self, prompt: str, chat_history: list=[], max_output_tokens: int=None, 
-                        temperature: float = None):
-        
+    def generate_text(self, prompt: str, system_prompt: str=None,
+                            max_output_tokens: int=None, thinking_level: str=None):
+
         if not self.client:
             self.logger.error("Google client was not set")
             return None
-        
+
         if not self.generation_model_id:
             self.logger.error("Generation model for Google was not set")
             return None
 
-        max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
-        temperature = temperature if temperature else self.default_generation_temperature
-
-        chat_history.append(
-            self.construct_prompt(prompt=prompt, role=GoogleEnums.USER.value)
-        )
-
         response = self.client.interactions.create(
-            model = self.generation_model_id,
-            input= prompt,
-            previous_interaction_id= chat_history,
-            max_tokens = max_output_tokens,
-            temperature = temperature 
+            model=self.generation_model_id,
+            input=prompt,
+            system_instruction=system_prompt or "",
+            generation_config={
+                "max_output_tokens": max_output_tokens or self.default_generation_max_output_tokens,
+                "thinking_level": thinking_level,
+            }
         )
 
-        if not response or not response.choices or len(response.choices) ==0 or not response.choices[0].message:
-            self.logger.error("Error while generation text with Google")
+        if not response or not response.output_text:
+            self.logger.error("Error while generating text with Google")
             return None
 
         return response.output_text
