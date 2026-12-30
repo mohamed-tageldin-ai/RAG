@@ -40,7 +40,7 @@ class GoogleProvider(LLMInterface):
     def process_text(self, text: str):
         return text[:self.default_input_max_characters].strip()
 
-    def generate_text(self, prompt: str, system_prompt: str=None,
+    def generate_text(self, prompt: str, chat_history: str=None,
                             max_output_tokens: int=None, thinking_level: str=None):
 
         if not self.client:
@@ -51,10 +51,17 @@ class GoogleProvider(LLMInterface):
             self.logger.error("Generation model for Google was not set")
             return None
 
+        system_instruction = chat_history
+        if isinstance(chat_history, list):
+            system_instruction = "\n".join(
+                message["content"] for message in chat_history
+                if message["role"] == self.enums.SYSTEM.value
+            )
+
         response = self.client.interactions.create(
             model=self.generation_model_id,
             input=prompt,
-            system_instruction=system_prompt or "",
+            system_instruction=system_instruction or "",
             generation_config={
                 "max_output_tokens": max_output_tokens or self.default_generation_max_output_tokens,
                 "thinking_level": thinking_level,

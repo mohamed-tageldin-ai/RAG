@@ -8,7 +8,7 @@ This project is a RAG for real estate.
 
 #### Install Python using "MiniConda"
 
-1) Downlaod and istall "MiniConda" from [here] ([www.anaconda.com/docs/getting-started/installation](https://www.anaconda.com/docs/getting-started/installation))
+1) Downlaod and install "MiniConda" from [here](www.anaconda.com/docs/getting-started/installation)
 2) Create a new environment using following command:
 
 ```
