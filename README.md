@@ -1,6 +1,6 @@
-# RAG (In progress...)
+# RAG
 
-This project is a RAG for real estate.
+This project is a RAG for multi-generation model (Local, Gemini, OpenAi)
 
 ## Requirments
 
