@@ -21,8 +21,6 @@ class LLMProviderFactory:
                 thinking_level= self.config.THINKING_LEVEL
             )
 
-
-
         if provider == LLMEnums.COHERE.value:
             return CoHereProvider(
                 api_key = self.config.COHERE_API_KEY,
