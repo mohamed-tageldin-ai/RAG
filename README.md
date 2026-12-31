@@ -6,6 +6,13 @@ This project is a RAG for multi-generation model (Local, Gemini, OpenAi)
 
 - python 3.14 or later
 
+#### Install Dependencies
+
+```bash
+sudo apt update
+sudo apt install build-essential libpq-dev
+```
+
 #### Install Python using "MiniConda"
 
 1) Downlaod and install "MiniConda" from [here](www.anaconda.com/docs/getting-started/installation)
