@@ -35,9 +35,9 @@ class VectorDBInterface(ABC):
         pass
 
     @abstractmethod
-    def insert_one(self, collection_name: str, texts: str, vectors: list,
+    def insert_one(self, collection_name: str, text: str, vector: list,
                          metadata: dict = None,
-                         record_ids: str = None):
+                         record_id: str = None):
         pass
 
     @abstractmethod

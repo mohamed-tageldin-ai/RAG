@@ -16,3 +16,5 @@ qdrant_client==1.21.0
 SQLAlchemy[asyncio]==2.1.10
 alembic==1.20.1
 psycopg==3.3.11
+pgvector==0.5.1
+nltk==3.10.4
