@@ -33,6 +33,10 @@ conda activate rag
 ```bash
 export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```
+### (Optional) Run Free Ollama Local LLM Server using Colab + Ngrok
+
+- Check the [notebook](https://colab.research.google.com/drive/1GQWHdb7ARFK57KJs9z5uajn943_03T9I)
+
 
 ## Installation
 
