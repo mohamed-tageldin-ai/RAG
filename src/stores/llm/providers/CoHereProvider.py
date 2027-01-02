@@ -2,6 +2,7 @@ from ..LLMInterface import LLMInterface
 from ..LLMEnums import CoHereEnums, DocumentTypeEnum
 import cohere 
 import logging
+from typing import List, Union, Optional
 
 class CoHereProvider(LLMInterface):
 
@@ -66,7 +67,9 @@ class CoHereProvider(LLMInterface):
 
         return response.text
 
-    def embed_text(self, text: str, document_type: str=None):
+    def embed_text(
+        self, text: Union[str, List[str]], document_type: str = None
+    ) -> Optional[List[List[float]]]:
         if not self.client:
             self.logger.error("CoHere client was not set")
             return None
@@ -75,25 +78,25 @@ class CoHereProvider(LLMInterface):
             self.logger.error("Embedding model for CoHere was not set")
             return None
 
+        if isinstance(text, str):
+            text = [text]
+
         input_type = CoHereEnums.DOCUMENT.value
         if document_type == DocumentTypeEnum.QUERY.value:
             input_type = CoHereEnums.QUERY.value
 
-        is_list = isinstance(text, list)
-        texts = text if is_list else [text]
-
         response = self.client.embed(
-            model = self.embedding_model_id,
-            texts = [self.process_text(t) for t in texts],
-            input_type = input_type,
-            embedding_types=["float"]
+            model=self.embedding_model_id,
+            texts=[self.process_text(t) for t in text],
+            input_type=input_type,
+            embedding_types=["float"],
         )
 
         if not response or not response.embeddings or not response.embeddings.float:
             self.logger.error("Error while embedding text with CoHere")
             return None
 
-        return response.embeddings.float if is_list else response.embeddings.float[0]        
+        return response.embeddings.float      
 
     def construct_prompt(self, prompt: str, role: str):
         return{

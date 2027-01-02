@@ -1,7 +1,10 @@
 from ..LLMInterface import LLMInterface
-from google import genai
-import logging
 from ..LLMEnums import GoogleEnums
+from ..LLMEnums import GoogleEnums, DocumentTypeEnum
+from google import genai
+from google.genai import types
+import logging
+from typing import List, Union, Optional
 
 class GoogleProvider(LLMInterface):
 
@@ -76,26 +79,37 @@ class GoogleProvider(LLMInterface):
 
 
 
-    def embed_text(self, text: str, document_type: str=None):
-
+    def embed_text(
+        self, text: Union[str, List[str]], document_type: str = None
+    ) -> Optional[List[List[float]]]:
         if not self.client:
             self.logger.error("Google client was not set")
             return None
 
         if not self.embedding_model_id:
-            self.logger.error("Embedding model from Google was not set")
+            self.logger.error("Embedding model for Google was not set")
             return None
 
-        response = self.client.embeddings.create(
-            model = self.embedding_model_id,
-            input = self.process_text(text),
+        if isinstance(text, str):
+            text = [text]
+
+        task_type = "RETRIEVAL_DOCUMENT"
+        if document_type == DocumentTypeEnum.QUERY.value:
+            task_type = "RETRIEVAL_QUERY"
+
+        response = self.client.models.embed_content(
+            model=self.embedding_model_id,
+            contents=[self.process_text(t) for t in text],
+            config=types.EmbedContentConfig(
+                task_type=task_type, output_dimensionality=self.embedding_size
+            ),
         )
 
-        if not response or not response.data or len(response.data) == 0 or not response.data[0].embedding:
+        if not response or not response.embeddings or not response.embeddings[0].values:
             self.logger.error("Error while embedding text with Google")
             return None
 
-        return response.data[0].embedding
+        return [item.values for item in response.embeddings]
 
     def construct_prompt(self, prompt: str, role: str):
         return{
